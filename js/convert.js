@@ -5,6 +5,7 @@ const paste = document.getElementById('paste');
 const convertBtn = document.getElementById('convert');
 const mainCopy = document.getElementById('mainCopy');
 const mainEnhace = document.getElementById('mainEnhance');
+const mainDownload = document.getElementById('mainDownload');
 
 const removeNewlineCheck = document.getElementById('removeNewlineCheck');
 const spaceTabCheck = document.getElementById('spaceTabCheck');
@@ -44,7 +45,6 @@ convertBtn.addEventListener('click', () => {
         top: mainElement.scrollHeight,
         behavior: 'smooth'
     });
-
 });
 
 [removeNewlineCheck, spaceTabCheck, newLineCheck, sentence2ParagraphCheck, foot2ParagraphCheck].forEach(check => {
@@ -64,8 +64,52 @@ mainCopy.addEventListener('click', () => {
 });
 
 mainEnhace.addEventListener('click', () => {
-    sessionStorage.setItem('convertedText', outputField.value);
-    window.location.href = '../enhance/';
+    if (outputField.value) {
+        sessionStorage.setItem('convertedText', outputField.value);
+        window.location.href = '../enhance/';
+    }
+});
+
+mainDownload.addEventListener('click', () => {
+    if (outputField.value) {
+        downloadBox((fileName, type) => {
+            let separatedParagraphs = document.querySelectorAll('.separated-paragraph-text');
+            separatedParagraphs = Array.from(separatedParagraphs).map(paragraph => paragraph.textContent);
+
+            if (type == 'TXT') {
+                if (separatedParagraphs[0]) {
+                    let text = separatedParagraphs.join('\n\n');
+                    download(text, fileName, 'txt');
+                }
+                else {
+                    download(outputField.value, fileName, 'txt');
+                }
+            }
+            else if (type == 'JSON' || type == 'XML') {
+                let json = {
+                    type: 'CopticText',
+                    lang: 'Coptic',
+                    coptic: {
+                        passages: {}
+                    }
+                };
+
+                if (separatedParagraphs[0]) {
+                    json.coptic.passages['1'] = separatedParagraphs;
+                }
+                else {
+                    json.coptic.passages['1'] = outputField.value;
+                }
+
+                if (type == 'JSON') {
+                    download(JSON.stringify(json), fileName, 'json');
+                }
+                else if (type == 'XML') {
+                    download(json2xml(JSON.stringify(json), { compact: true, spaces: 2 }), fileName, 'xml');
+                }
+            }
+        });
+    }
 });
 
 document.querySelectorAll('input[name="convertingMode"]').forEach(mode => {

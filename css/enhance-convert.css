@@ -479,8 +479,8 @@
 
 .container main .output .controls .main-download-button:hover {
     background-color: transparent;
-    border: var(--accent) 1px solid;
-    color: var(--accent);
+    border: var(--text-secondary) 1px solid;
+    color: var(--text-secondary);
 }
 
 @media screen and (max-width: 512px) {

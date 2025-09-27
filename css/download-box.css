@@ -1,0 +1,176 @@
+.download-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--surface);
+    border: var(--primary-color) 1px solid;
+    border-radius: 5px;
+    width: 300px;
+    height: 200px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    z-index: 999;
+}
+
+.download-box .title-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.download-box .title-container h3 {
+    font-size: 18px;
+}
+
+.download-box .title-container i {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.download-box .title-container i:hover {
+    color: var(--primary-color);
+}
+
+.download-box .file-types-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-size: 16px;
+}
+
+.download-box .file-types-container .option {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: var(--accent) 1px solid;
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: var(--text-primary);
+    background-color: var(--accent);
+    cursor: pointer;
+}
+
+.download-box .file-types-container .option:hover {
+    background-color: var(--surface);
+    border: var(--primary-color) 1px solid;
+    color: var(--primary-color);
+}
+
+.download-box .file-types-container .option:hover input[type="radio"] {
+    border: var(--primary-color) 2px solid;
+}
+
+.download-box .file-types-container .option:has(input:checked) {
+    background-color: var(--primary-color);
+    border: var(--primary-color) 1px solid;
+    color: var(--text-primary);
+}
+
+.download-box .file-types-container input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: var(--surface);
+    margin: 0;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    position: relative;
+}
+
+.download-box .file-types-container input[type="radio"]::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--text-primary);
+    transform: scale(0);
+    transition: transform 0.2s ease-in-out;
+    transform-origin: center;
+}
+
+.download-box .file-types-container input[type="radio"]:checked {
+    background-color: var(--text-primary);
+    border-color: var(--primary-color);
+}
+
+.download-box .file-types-container input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+.download-box .file-types-container label {
+    cursor: pointer;
+}
+
+.download-box input[type="text"] {
+    width: 100%;
+    background-color: transparent;
+    border: var(--accent) 1px solid;
+    padding: 8px 10px;
+    border-radius: 5px;
+    color: var(--text-primary);
+    font-size: 16px;
+    outline: none;
+    resize: none;
+    transition: 1s ease;
+}
+
+.download-box input[type="text"]:focus {
+    border: var(--primary-color) 1px solid;
+}
+
+.download-box input[type="text"]::selection {
+    background-color: var(--primary-color);
+    color: var(--text-primary);
+}
+
+.download-box .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 10px
+}
+
+.download-box .controls button {
+    color: var(--text-primary);
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: var(--accent) 1px solid;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+
+.download-box .controls button.cancel-button {
+    background-color: var(--accent);
+    border: var(--accent) 1px solid;
+}
+
+.download-box .controls button.cancel-button:hover {
+    background-color: var(--surface);
+    border: var(--text-secondary) 1px solid;
+    color: var(--text-secondary);
+}
+
+.download-box .controls button.confirm-button {
+    background-color: var(--primary-color);
+    border: var(--primary-color) 1px solid;
+}
+
+.download-box .controls button.confirm-button:hover {
+    background-color: var(--surface);
+    border: var(--primary-color) 1px solid;
+    color: var(--primary-color);
+}

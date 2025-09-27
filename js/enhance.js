@@ -1,9 +1,10 @@
 const inputField = document.getElementById('inputField');
 const outputField = document.getElementById('outputField');
-const mainCopy = document.getElementById('mainCopy');
 const clear = document.getElementById('clear');
 const paste = document.getElementById('paste');
 const convert = document.getElementById('convert');
+const mainCopy = document.getElementById('mainCopy');
+const mainDownload = document.getElementById('mainDownload');
 
 const removeNewlineCheck = document.getElementById('removeNewlineCheck');
 const spaceTabCheck = document.getElementById('spaceTabCheck');
@@ -61,6 +62,48 @@ mainCopy.addEventListener('click', () => {
     setTimeout(() => {
         mainCopy.innerHTML = '<i class="fa-regular fa-copy"></i><span>Copy All</span>';
     }, 2000);
+});
+
+mainDownload.addEventListener('click', () => {
+    if (outputField.value) {
+        downloadBox((fileName, type) => {
+            let separatedParagraphs = document.querySelectorAll('.separated-paragraph-text');
+            separatedParagraphs = Array.from(separatedParagraphs).map(paragraph => paragraph.textContent);
+
+            if (type == 'TXT') {
+                if (separatedParagraphs[0]) {
+                    let text = separatedParagraphs.join('\n\n');
+                    download(text, fileName, 'txt');
+                }
+                else {
+                    download(outputField.value, fileName, 'txt');
+                }
+            }
+            else if (type == 'JSON' || type == 'XML') {
+                let json = {
+                    type: 'CopticText',
+                    lang: 'Coptic',
+                    coptic: {
+                        passages: {}
+                    }
+                };
+
+                if (separatedParagraphs[0]) {
+                    json.coptic.passages['1'] = separatedParagraphs;
+                }
+                else {
+                    json.coptic.passages['1'] = outputField.value;
+                }
+                
+                if (type == 'JSON') {
+                    download(JSON.stringify(json), fileName, 'json');
+                }
+                else if (type == 'XML') {
+                    download(json2xml(JSON.stringify(json), { compact: true, spaces: 2}), fileName, 'xml');
+                }
+            }
+        });
+    }
 });
 
 document.querySelectorAll('input[name="convertingMode"]').forEach(mode => {
@@ -274,5 +317,5 @@ function createSeparatedParagraphs(separatedParagraphs = []) {
         separatedParagraphElement.appendChild(separatedParagraphControls);
         separatedParagraphsContainer.appendChild(separatedParagraphElement);
     });
-    
+
 }
